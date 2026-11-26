@@ -1,0 +1,17 @@
+{
+  "_about": "Small deliberate bugs ('mutants') for sample_project. Good tests should FAIL on each one. Each 'old' text must appear exactly once in its file.",
+  "mutants": [
+    {"file": "shopkit/pricing.py", "old": "if price < 0:", "new": "if price <= 0:"},
+    {"file": "shopkit/pricing.py", "old": "price * (1 - percent / 100)", "new": "price * (1 + percent / 100)"},
+    {"file": "shopkit/pricing.py", "old": "if quantity >= 10:", "new": "if quantity > 10:"},
+    {"file": "shopkit/pricing.py", "old": "return 5.0", "new": "return 0.0"},
+    {"file": "shopkit/pricing.py", "old": "(1 + GST_RATES[category] / 100)", "new": "(1 - GST_RATES[category] / 100)"},
+    {"file": "shopkit/cart.py", "old": "self.items[name].quantity += quantity", "new": "self.items[name].quantity = quantity"},
+    {"file": "shopkit/cart.py", "old": "quantity >= self.items[name].quantity", "new": "quantity > self.items[name].quantity"},
+    {"file": "shopkit/cart.py", "old": "code = code.strip().upper()", "new": "code = code.strip()"},
+    {"file": "shopkit/cart.py", "old": "if unit_price < 0:", "new": "if unit_price < -1:"},
+    {"file": "shopkit/text.py", "old": "cleaned.replace(\",\", \"\")", "new": "cleaned"},
+    {"file": "shopkit/text.py", "old": "if len(text) <= max_length:", "new": "if len(text) < max_length:"},
+    {"file": "shopkit/text.py", "old": "return text.strip(\"-\")", "new": "return text"}
+  ]
+}
